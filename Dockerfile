@@ -11,8 +11,6 @@ LABEL maintainer="thelamer"
 
 # title
 ENV TITLE=WPS-Office \
-    NO_FULL=true \
-    NO_GAMEPAD=true \
     PIXELFLUX_WAYLAND=true \
     SELKIES_DESKTOP=true
 
@@ -23,6 +21,7 @@ RUN \
     https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/wps-office-icon.png && \
   echo "**** install packages ****" && \
   pacman -Sy --noconfirm --needed \
+    base-devel \
     chromium \
     git \
     qt6-base \
@@ -54,7 +53,7 @@ RUN \
     /usr/bin/thunar-real && \
   echo "**** cleanup ****" && \
   pacman -Rsn --noconfirm \
-    git \
+    base-devel \
     $(pacman -Qdtq) && \
   rm -rf \
     /tmp/* \
